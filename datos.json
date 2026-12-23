@@ -1,0 +1,398 @@
+{
+ "sitrep": 162,
+ "corte": "2026-12-23T10:25:00-05:00",
+ "total": {
+  "fallecidas": 88,
+  "heridas": 88,
+  "extraviadas": 3,
+  "afectadas": 177140,
+  "damnificadas": 180146,
+  "familias_afectadas": 64221,
+  "familias_damnificadas": 95263,
+  "viviendas_afectadas": 86954,
+  "viviendas_destruidas": 466,
+  "puentes_afectados": 85,
+  "puentes_destruidos": 22,
+  "km_vias": 100.74,
+  "centros_salud": 143,
+  "escuelas_infraestructura": 179,
+  "hectareas_afectadas": 19007.4,
+  "hectareas_perdidas": 28634.22,
+  "eventos": 3469,
+  "impactadas": 357286,
+  "beneficiadas": 134251,
+  "bienes_sngr": 78302,
+  "provincias": 24,
+  "cantones": 192,
+  "parroquias": 724
+ },
+ "tipos": [
+  {
+   "nombre": "Inundación",
+   "eventos": 2068
+  },
+  {
+   "nombre": "Deslizamiento",
+   "eventos": 619
+  },
+  {
+   "nombre": "Lluvias intensas",
+   "eventos": 207
+  },
+  {
+   "nombre": "Erosión hídrica",
+   "eventos": 149
+  },
+  {
+   "nombre": "Vendaval",
+   "eventos": 119
+  },
+  {
+   "nombre": "Aluvión (flujos)",
+   "eventos": 111
+  },
+  {
+   "nombre": "Hundimiento",
+   "eventos": 92
+  },
+  {
+   "nombre": "Caídas (colapso)",
+   "eventos": 30
+  },
+  {
+   "nombre": "Tormenta eléctrica",
+   "eventos": 29
+  },
+  {
+   "nombre": "Granizada",
+   "eventos": 20
+  },
+  {
+   "nombre": "Exceso humedad",
+   "eventos": 17
+  },
+  {
+   "nombre": "Reptación",
+   "eventos": 6
+  },
+  {
+   "nombre": "Torbellino",
+   "eventos": 2
+  }
+ ],
+ "provincias": [
+  {
+   "nombre": "Los Ríos",
+   "eventos": 372,
+   "fallecidas": 8,
+   "heridas": 15,
+   "impactadas": 111519,
+   "afectadas": 34232,
+   "damnificadas": 77287,
+   "familias_afectadas": 13643,
+   "familias_damnificadas": 42045,
+   "viviendas_afectadas": 14300,
+   "viviendas_destruidas": 40
+  },
+  {
+   "nombre": "Guayas",
+   "eventos": 838,
+   "fallecidas": 13,
+   "heridas": 6,
+   "impactadas": 73980,
+   "afectadas": 54574,
+   "damnificadas": 19406,
+   "familias_afectadas": 19802,
+   "familias_damnificadas": 10363,
+   "viviendas_afectadas": 15219,
+   "viviendas_destruidas": 109
+  },
+  {
+   "nombre": "Manabí",
+   "eventos": 396,
+   "fallecidas": 34,
+   "heridas": 49,
+   "impactadas": 66219,
+   "afectadas": 44115,
+   "damnificadas": 22104,
+   "familias_afectadas": 13727,
+   "familias_damnificadas": 10324,
+   "viviendas_afectadas": 24057,
+   "viviendas_destruidas": 143
+  },
+  {
+   "nombre": "Esmeraldas",
+   "eventos": 244,
+   "fallecidas": 0,
+   "heridas": 0,
+   "impactadas": 52029,
+   "afectadas": 17251,
+   "damnificadas": 34778,
+   "familias_afectadas": 6477,
+   "familias_damnificadas": 17128,
+   "viviendas_afectadas": 17050,
+   "viviendas_destruidas": 27
+  },
+  {
+   "nombre": "El Oro",
+   "eventos": 231,
+   "fallecidas": 4,
+   "heridas": 0,
+   "impactadas": 19550,
+   "afectadas": 6437,
+   "damnificadas": 13113,
+   "familias_afectadas": 3673,
+   "familias_damnificadas": 8853,
+   "viviendas_afectadas": 7590,
+   "viviendas_destruidas": 5
+  },
+  {
+   "nombre": "Santa Elena",
+   "eventos": 181,
+   "fallecidas": 6,
+   "heridas": 0,
+   "impactadas": 12182,
+   "afectadas": 11423,
+   "damnificadas": 759,
+   "familias_afectadas": 3403,
+   "familias_damnificadas": 243,
+   "viviendas_afectadas": 3281,
+   "viviendas_destruidas": 11
+  },
+  {
+   "nombre": "Galápagos",
+   "eventos": 24,
+   "fallecidas": 2,
+   "heridas": 0,
+   "impactadas": 8442,
+   "afectadas": 829,
+   "damnificadas": 7613,
+   "familias_afectadas": 375,
+   "familias_damnificadas": 4011,
+   "viviendas_afectadas": 3310,
+   "viviendas_destruidas": 0
+  },
+  {
+   "nombre": "Bolívar",
+   "eventos": 200,
+   "fallecidas": 3,
+   "heridas": 3,
+   "impactadas": 4967,
+   "afectadas": 1784,
+   "damnificadas": 3183,
+   "familias_afectadas": 691,
+   "familias_damnificadas": 1566,
+   "viviendas_afectadas": 702,
+   "viviendas_destruidas": 77
+  },
+  {
+   "nombre": "Loja",
+   "eventos": 106,
+   "fallecidas": 0,
+   "heridas": 0,
+   "impactadas": 4606,
+   "afectadas": 3744,
+   "damnificadas": 862,
+   "familias_afectadas": 1608,
+   "familias_damnificadas": 397,
+   "viviendas_afectadas": 507,
+   "viviendas_destruidas": 15
+  },
+  {
+   "nombre": "Sto Domingo",
+   "eventos": 128,
+   "fallecidas": 5,
+   "heridas": 0,
+   "impactadas": 958,
+   "afectadas": 660,
+   "damnificadas": 298,
+   "familias_afectadas": 240,
+   "familias_damnificadas": 109,
+   "viviendas_afectadas": 276,
+   "viviendas_destruidas": 15
+  },
+  {
+   "nombre": "Azuay",
+   "eventos": 109,
+   "fallecidas": 4,
+   "heridas": 1,
+   "impactadas": 580,
+   "afectadas": 397,
+   "damnificadas": 183,
+   "familias_afectadas": 115,
+   "familias_damnificadas": 56,
+   "viviendas_afectadas": 145,
+   "viviendas_destruidas": 3
+  },
+  {
+   "nombre": "Pichincha",
+   "eventos": 239,
+   "fallecidas": 1,
+   "heridas": 5,
+   "impactadas": 552,
+   "afectadas": 416,
+   "damnificadas": 136,
+   "familias_afectadas": 123,
+   "familias_damnificadas": 38,
+   "viviendas_afectadas": 183,
+   "viviendas_destruidas": 3
+  },
+  {
+   "nombre": "Cotopaxi",
+   "eventos": 84,
+   "fallecidas": 1,
+   "heridas": 0,
+   "impactadas": 425,
+   "afectadas": 388,
+   "damnificadas": 37,
+   "familias_afectadas": 105,
+   "familias_damnificadas": 11,
+   "viviendas_afectadas": 33,
+   "viviendas_destruidas": 6
+  },
+  {
+   "nombre": "Chimborazo",
+   "eventos": 71,
+   "fallecidas": 3,
+   "heridas": 2,
+   "impactadas": 323,
+   "afectadas": 246,
+   "damnificadas": 77,
+   "familias_afectadas": 71,
+   "familias_damnificadas": 23,
+   "viviendas_afectadas": 60,
+   "viviendas_destruidas": 1
+  },
+  {
+   "nombre": "Carchi",
+   "eventos": 28,
+   "fallecidas": 0,
+   "heridas": 0,
+   "impactadas": 218,
+   "afectadas": 39,
+   "damnificadas": 179,
+   "familias_afectadas": 12,
+   "familias_damnificadas": 54,
+   "viviendas_afectadas": 65,
+   "viviendas_destruidas": 0
+  },
+  {
+   "nombre": "Imbabura",
+   "eventos": 55,
+   "fallecidas": 2,
+   "heridas": 1,
+   "impactadas": 199,
+   "afectadas": 137,
+   "damnificadas": 62,
+   "familias_afectadas": 32,
+   "familias_damnificadas": 23,
+   "viviendas_afectadas": 48,
+   "viviendas_destruidas": 2
+  },
+  {
+   "nombre": "Zamora Chinchipe",
+   "eventos": 27,
+   "fallecidas": 2,
+   "heridas": 5,
+   "impactadas": 159,
+   "afectadas": 159,
+   "damnificadas": 0,
+   "familias_afectadas": 37,
+   "familias_damnificadas": 0,
+   "viviendas_afectadas": 37,
+   "viviendas_destruidas": 0
+  },
+  {
+   "nombre": "Orellana",
+   "eventos": 19,
+   "fallecidas": 0,
+   "heridas": 0,
+   "impactadas": 145,
+   "afectadas": 109,
+   "damnificadas": 36,
+   "familias_afectadas": 30,
+   "familias_damnificadas": 11,
+   "viviendas_afectadas": 35,
+   "viviendas_destruidas": 1
+  },
+  {
+   "nombre": "Pastaza",
+   "eventos": 14,
+   "fallecidas": 0,
+   "heridas": 1,
+   "impactadas": 98,
+   "afectadas": 83,
+   "damnificadas": 15,
+   "familias_afectadas": 25,
+   "familias_damnificadas": 3,
+   "viviendas_afectadas": 26,
+   "viviendas_destruidas": 3
+  },
+  {
+   "nombre": "Morona Santiago",
+   "eventos": 33,
+   "fallecidas": 0,
+   "heridas": 0,
+   "impactadas": 64,
+   "afectadas": 54,
+   "damnificadas": 10,
+   "familias_afectadas": 17,
+   "familias_damnificadas": 3,
+   "viviendas_afectadas": 14,
+   "viviendas_destruidas": 3
+  },
+  {
+   "nombre": "Cañar",
+   "eventos": 33,
+   "fallecidas": 0,
+   "heridas": 0,
+   "impactadas": 53,
+   "afectadas": 45,
+   "damnificadas": 8,
+   "familias_afectadas": 11,
+   "familias_damnificadas": 2,
+   "viviendas_afectadas": 11,
+   "viviendas_destruidas": 2
+  },
+  {
+   "nombre": "Napo",
+   "eventos": 27,
+   "fallecidas": 0,
+   "heridas": 0,
+   "impactadas": 10,
+   "afectadas": 10,
+   "damnificadas": 0,
+   "familias_afectadas": 2,
+   "familias_damnificadas": 0,
+   "viviendas_afectadas": 3,
+   "viviendas_destruidas": 0
+  },
+  {
+   "nombre": "Sucumbíos",
+   "eventos": 2,
+   "fallecidas": 0,
+   "heridas": 0,
+   "impactadas": 4,
+   "afectadas": 4,
+   "damnificadas": 0,
+   "familias_afectadas": 1,
+   "familias_damnificadas": 0,
+   "viviendas_afectadas": 1,
+   "viviendas_destruidas": 0
+  },
+  {
+   "nombre": "Tungurahua",
+   "eventos": 8,
+   "fallecidas": 0,
+   "heridas": 0,
+   "impactadas": 4,
+   "afectadas": 4,
+   "damnificadas": 0,
+   "familias_afectadas": 1,
+   "familias_damnificadas": 0,
+   "viviendas_afectadas": 1,
+   "viviendas_destruidas": 0
+  }
+ ],
+ "pdf": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_162_Lluvias_29082026_al_23122026_10h25.pdf"
+}
