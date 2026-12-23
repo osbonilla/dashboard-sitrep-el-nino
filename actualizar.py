@@ -21,7 +21,10 @@ TIPOS = ["Inundación", "Deslizamiento", "Lluvias intensas", "Erosión hídrica"
     "Aluvión (flujos)", "Hundimiento", "Caídas (colapso)", "Tormenta eléctrica", "Granizada",
     "Exceso humedad", "Reptación", "Torbellino"]
 COLUMNAS = ["eventos", "fallecidas", "heridas", "impactadas", "afectadas", "damnificadas",
-    "familias_afectadas", "familias_damnificadas", "viviendas_afectadas", "viviendas_destruidas"]
+    "familias_afectadas", "familias_damnificadas", "viviendas_afectadas", "viviendas_destruidas",
+    "puentes_afectados", "puentes_destruidos", "privados_afectados", "privados_destruidos",
+    "publicos_afectados", "publicos_destruidos", "centros_salud", "km_vias",
+    "hectareas_afectadas", "hectareas_perdidas", "animales_afectados", "animales_muertos"]
 RESUMEN = {
     "fallecidas": "Personas Fallecidas", "heridas": "Personas Heridas",
     "extraviadas": "Personas Extraviadas", "afectadas": "Personas Afectadas",
@@ -31,7 +34,11 @@ RESUMEN = {
     "puentes_destruidos": "Puentes Destruidos", "km_vias": "Km Vías Afectadas",
     "centros_salud": "Centros Salud Afectados",
     "escuelas_infraestructura": "Instituciones Educativas Afectadas a la Infraestructura",
-    "hectareas_afectadas": "Hectáreas Afectadas", "hectareas_perdidas": "Hectáreas Perdidas"}
+    "hectareas_afectadas": "Hectáreas Afectadas", "hectareas_perdidas": "Hectáreas Perdidas",
+    "privados_afectados": "Bienes Privados Afectados", "privados_destruidos": "Bienes Privados Destruidos",
+    "publicos_afectados": "Bienes Públicos Afectados", "publicos_destruidos": "Bienes Públicos Destruidos",
+    "animales_afectados": "Animales Afectados", "animales_muertos": "Animales Muertos"}
+AYUDA = ["familias_beneficiadas", "beneficiadas", "bienes_sngr"]
 CELDA = r"(?:-|\d[\d.,]*)"
 
 
@@ -64,6 +71,17 @@ def fila(texto, nombre, n):
     return [numero(x) for x in m.group(1).split()]
 
 
+def extraviadas(t, provincia, total):
+    """La tabla no trae este dato: sale de la nota al pie. Si la nota no es clara, devuelve None."""
+    if total == 0:
+        return 0
+    nota = re.search(r"DINASED,(.*?)4\. Detalle", t, re.I)
+    partes = re.findall(r"(\d+) extraviad[oa]s?\b(.*?)(?=\d+ extraviad|$)", nota.group(1) if nota else "", re.I)
+    if sum(int(n) for n, _ in partes) != total:
+        return None
+    return sum(int(n) for n, texto in partes if provincia.lower() in texto.lower())
+
+
 def leer_pdf(contenido):
     t = " ".join(p.extract_text() for p in PdfReader(io.BytesIO(contenido)).pages)
     t = re.sub("[\u2060\u200b\u00ad\ufeff]", "", unicodedata.normalize("NFC", t))
@@ -88,19 +106,26 @@ def leer_pdf(contenido):
     fila_tipos = fila(eventos, "Total general", len(TIPOS) + 1)
     total["eventos"] = fila_tipos[-1]
     total["impactadas"] = total["afectadas"] + total["damnificadas"]
-    _, total["beneficiadas"], total["bienes_sngr"] = [
-        numero(x) for x in buscar(rf"Total general ({CELDA}) ({CELDA}) ({CELDA}) ", ayuda, "asistencia").groups()]
+    total.update(zip(AYUDA, fila(ayuda, "Total general", 3)))
     lugares = buscar(r"afectando a ([\d.]+) provincias, ([\d.]+) cantones y ([\d.]+) parroquias", t, "territorios")
     total["provincias"], total["cantones"], total["parroquias"] = map(numero, lugares.groups())
     provincias = [{"nombre": p, **dict(zip(COLUMNAS, fila(detalle, p, 22)))} for p in PROVINCIAS
                   if re.search(re.escape(p).replace(r"\ ", r"\s+") + rf" {CELDA} {CELDA} {CELDA}", detalle, re.I)]
+
+    for p in provincias:
+        tiene = re.search(re.escape(p["nombre"]).replace(r"\ ", r"\s+") + r" \d", ayuda, re.I)
+        p.update(zip(AYUDA, fila(ayuda, p["nombre"], 3) if tiene else [0, 0, 0]))
+        p["extraviadas"] = extraviadas(t, p["nombre"], total["extraviadas"])
 
     # Controles: si algo no cuadra, no se publica nada
     exigir(sum(fila_tipos[:-1]) == total["eventos"], "Los tipos no suman el total de eventos")
     general = dict(zip(COLUMNAS, fila(detalle, "Total general", 22)))
     for c in COLUMNAS:
         exigir(general[c] == total[c], f"Resumen y tabla no coinciden en {c}")
-        exigir(sum(p[c] for p in provincias) == total[c], f"Las provincias no suman el total de {c}")
+    for c in COLUMNAS + AYUDA:
+        suma = sum(p[c] for p in provincias)
+        margen = 0.15 if c in ("km_vias", "hectareas_afectadas", "hectareas_perdidas") else 0  # redondeo
+        exigir(abs(suma - total[c]) <= margen, f"Las provincias suman {suma} en {c} y el total es {total[c]}")
     bienes = numero(buscar(r"un total de ([\d.]+) bienes", ayuda, "bienes").group(1))
     exigir(bienes == total["bienes_sngr"], "No coincide el total de bienes entregados")
 
