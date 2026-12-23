@@ -1,7 +1,7 @@
 name: Actualizar datos
 on:
   schedule:
-    - cron: "17,47 * * * *"
+    - cron: "0 15,17,23 * * *"
   workflow_dispatch:
 permissions:
   contents: write
