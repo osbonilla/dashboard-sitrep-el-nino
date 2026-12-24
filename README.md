@@ -6,26 +6,52 @@ Página que muestra las cifras del último informe provincial de Manabí publica
 - Datos en JSON: https://osbonilla.github.io/dashboard-sitrep-el-nino/datos.json
 - Fuente: [informes de situación de la SNGR](https://www.gestionderiesgos.gob.ec/sitrep-eventos-de-lluvias-por-alerta-roja/)
 
-## Cómo funciona
+## Arquitectura
 
+```mermaid
+flowchart TB
+    subgraph SNGR["Fuente: SNGR"]
+        API["API de WordPress<br/>lista de informes"]
+        PDF["Informe provincial<br/>de Manabí (PDF)"]
+    end
+    subgraph GH["GitHub"]
+        ACT["GitHub Actions<br/>ejecuta actualizar.py"]
+        REPO[("Repositorio<br/>datos.json, index.html")]
+        PAGES["GitHub Pages<br/>publica la página"]
+    end
+    HUB["ArcGIS Hub<br/>Sala Situacional de Manabí"]
+
+    API -->|enlace al último informe| ACT
+    PDF -->|cifras| ACT
+    ACT -->|commit de datos.json| REPO
+    REPO -->|despliegue| PAGES
+    PAGES -->|iframe| HUB
 ```
-SNGR publica un informe en PDF
-        |
-        v
-GitHub Actions ejecuta actualizar.py según el horario
-        |  1. Consulta la lista de informes de la SNGR
-        |  2. Busca el informe provincial de Manabí con el número más alto
-        |  3. Si es nuevo, descarga el PDF y lee las cifras
-        |  4. Comprueba los totales
-        v
-datos.json se guarda en el repositorio
-        |
-        v
-GitHub Pages publica la página
-        |
-        v
-El Hub la muestra en un iframe
+
+## Flujo del pipeline
+
+```mermaid
+flowchart TD
+    A(["Horario cron o ejecución manual"]) --> B["GitHub Actions prepara Python y pypdf"]
+    B --> C["Extraer: consultar la lista de la SNGR"]
+    C --> D{"¿Hay un informe nuevo de Manabí?"}
+    D -->|No| E(["Termina sin cambios"])
+    D -->|Sí| F["Extraer: descargar el PDF"]
+    F --> G["Transformar: leer las cifras"]
+    G --> H{"¿Los totales cuadran?"}
+    H -->|No| I(["Se detiene con error y conserva las últimas cifras válidas"])
+    H -->|Sí| J["Cargar: guardar datos.json y hacer commit"]
+    J --> K["GitHub Pages despliega la página"]
+    K --> L(["El Hub muestra las cifras nuevas"])
 ```
+
+| Etapa | Práctica | Herramienta |
+|---|---|---|
+| Ejecutar según el horario | Automatización (DevOps) | GitHub Actions |
+| Extraer, transformar y cargar | Pipeline de datos (ETL) | Python y pypdf |
+| Comprobar los totales | Validación automática | `actualizar.py` |
+| Guardar cada cambio | Control de versiones | Git y GitHub |
+| Publicar la página | Despliegue continuo (CD) | GitHub Pages |
 
 Si no hay un informe nuevo, no cambia nada. Si los totales no cuadran, el proceso se detiene y quedan las últimas cifras válidas.
 
