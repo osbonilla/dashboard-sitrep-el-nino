@@ -31,11 +31,8 @@ a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 <section><h2>Viviendas e infraestructura</h2><div class="cifras" id="danos"></div></section>
 <section><h2>Asistencia humanitaria de la SNGR</h2><div class="cifras" id="ayuda"></div></section>
 </div>
-<footer><span id="corte">Cargando datos…</span> | Fuente: <a id="pdf" target="_blank" rel="noopener" href="https://www.gestionderiesgos.gob.ec/sitrep-eventos-de-lluvias-por-alerta-roja/">SNGR</a>. Cifras preliminares.</footer>
+<footer><span id="corte">Cargando datos…</span> | Fuente: <a id="pdf" target="_blank" rel="noopener" href="https://www.gestionderiesgos.gob.ec/sitrep-eventos-de-lluvias-por-alerta-roja/">SNGR</a>. Cifras preliminares.<span id="antiguedad"></span></footer>
 </main><script>
-// Provincia que se muestra. Para otra, usa el nombre tal como aparece en datos.json.
-const PROVINCIA = "Manabí";
-
 const $ = id => document.getElementById(id);
 const n = v => { const [e, d] = String(v).split("."); return e.replace(/\B(?=(\d{3})+$)/g, ".") + (d ? "," + d : ""); };
 const crear = (tag, texto) => Object.assign(document.createElement(tag), {textContent: texto});
@@ -45,14 +42,14 @@ const tarjetas = (id, lista) => $(id).replaceChildren(...lista.map(([t, v, s]) =
 }));
 
 function pintar(d) {
-  const t = d.provincias.find(p => p.nombre === PROVINCIA), corte = new Date(d.corte);
-  $("corte").textContent = `${PROVINCIA}, con datos al ` + corte.toLocaleString("es-EC",
+  if (d.informe !== "provincial-manabi") throw new Error("datos.json no es del informe provincial de Manabí");
+  const t = d.total, corte = new Date(d.corte);
+  $("corte").textContent = "Manabí, con datos al " + corte.toLocaleString("es-EC",
     {dateStyle: "long", timeStyle: "short", timeZone: "America/Guayaquil"});
-  if (!t) throw new Error("No hay datos de " + PROVINCIA);
   tarjetas("poblacion", [
     ["Personas afectadas", n(t.afectadas), n(t.familias_afectadas) + " familias"],
     ["Personas damnificadas", n(t.damnificadas), n(t.familias_damnificadas) + " familias"],
-    ["Fallecidas", n(t.fallecidas)], ["Heridas", n(t.heridas)], ["Extraviadas", t.extraviadas === null ? "Sin dato" : n(t.extraviadas)]]);
+    ["Fallecidas", n(t.fallecidas)], ["Heridas", n(t.heridas)], ["Extraviadas", n(t.extraviadas)]]);
   tarjetas("danos", [
     ["Viviendas afectadas", n(t.viviendas_afectadas)], ["Viviendas destruidas", n(t.viviendas_destruidas)],
     ["Vías afectadas", n(t.km_vias) + " km"],
@@ -60,9 +57,11 @@ function pintar(d) {
     ["Centros de salud afectados", n(t.centros_salud)]]);
   tarjetas("ayuda", [["Personas beneficiadas", n(t.beneficiadas)], ["Familias beneficiadas", n(t.familias_beneficiadas)],
     ["Bienes entregados", n(t.bienes_sngr)]]);
-  $("pdf").href = d.pdf; $("pdf").textContent = `SNGR, SITREP nacional ${d.sitrep}`;
+  $("pdf").href = d.pdf; $("pdf").textContent = `SNGR, informe provincial ${d.numero}`;
   $("datos").hidden = false;
-  $("aviso").textContent = Date.now() - corte > 36 * 3600e3 ? "Estos datos tienen más de 36 horas." : "";
+  $("aviso").textContent = "";
+  const dias = Math.floor((Date.now() - corte) / 864e5);
+  $("antiguedad").textContent = dias >= 2 ? ` Es el último informe provincial disponible, de hace ${dias} días.` : "";
 }
 async function cargar() {
   try {
